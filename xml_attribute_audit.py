@@ -6,7 +6,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-def audit(text: str) -> dict[str, object]:
+def audit(text: str | bytes) -> dict[str, object]:
     try:
         root = ET.fromstring(text)
     except ET.ParseError as exc:
@@ -22,8 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check XML well-formedness and report duplicate attribute diagnostics.")
     parser.add_argument("input", type=Path)
     args = parser.parse_args(argv)
-    try: text = args.input.read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeError) as exc:
+    try: text = args.input.read_bytes()
+    except OSError as exc:
         print(f"error: {exc}", file=sys.stderr); return 2
     result = {"file": str(args.input), **audit(text)}
     print(json.dumps(result, ensure_ascii=False, indent=2))

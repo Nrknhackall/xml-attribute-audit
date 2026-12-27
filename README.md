@@ -1,6 +1,6 @@
 # XML Attribute Audit
 
-Check whether an XML document is well-formed. Valid documents report the root name and element/attribute counts. Invalid documents report parser diagnostics with line and column; duplicate XML attributes are classified separately when the parser identifies them. Input is read only.
+Check whether an XML document is well-formed. The CLI passes the original bytes to the XML parser so the document's declared encoding is honored. Valid documents report the root name and element/attribute counts. Invalid documents report parser diagnostics with line and column; duplicate XML attributes are classified separately when the parser identifies them. Input is read only.
 
 ```powershell
 python xml_attribute_audit.py document.xml
